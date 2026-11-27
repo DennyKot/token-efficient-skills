@@ -21,10 +21,12 @@ Idioms marked **(changes behavior)** are fine in new code. When refactoring exis
 - Use primary constructors for services.
 - Use expression-bodied members, switch expressions, pattern matching, collection expressions `[..]`, and target-typed `new()`.
 - Turn on `Nullable` in new projects so the compiler tracks nulls. It is a compile-time check only: keep runtime null checks at public and deserialization boundaries, and don't enable it across an existing project as part of a refactor.
+- Write `///` XML docs only on public APIs of packages that others consume. In internal projects, don't let CS1591 (missing XML comment) force doc comments that only repeat the signature: if `GenerateDocumentationFile` is needed (for example for IDE0005 on build), add CS1591 to `NoWarn`.
 
 ## TypeScript / JavaScript
 - Use ES modules with named exports. Avoid barrel `index.ts` files that only re-export.
 - Use `type` and `interface` for shapes. Prefer inference for locals and annotate exported signatures.
+- In TypeScript, don't write JSDoc `@param` or `@returns` tags that only repeat the types.
 - Use optional chaining `?.`, nullish coalescing `??`, destructuring, and object shorthand.
 - Use `async`/`await` instead of promise chains.
 - Use `const` objects with `as const` instead of `enum` when the project allows it. **(changes behavior)** Replacing an existing `enum` changes the emitted code and removes reverse mapping.

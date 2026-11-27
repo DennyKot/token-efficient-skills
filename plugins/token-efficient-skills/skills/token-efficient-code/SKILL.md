@@ -33,7 +33,9 @@ For idioms in a specific language, read `references/language-idioms.md` only whe
 
 - **Write a comment only when it adds what the code cannot say**: business rules, non-obvious constraints, workarounds with a reason or a link, and surprising performance or security decisions.
 - **Don't write** comments that restate the code, doc comments that repeat the signature, banner or separator comments, commented-out code, or change-log comments.
-- **Keep public API docs short.** One summary line, then only the parameters and return values whose meaning isn't obvious from their names and types.
+- **Write doc comments only on APIs that other people consume**, such as published packages and shared libraries. Skip them on internal and private members, even when they are declared `public`.
+- **Keep doc comments short.** One summary line, then only what the signature can't show: units, what `null` means, thrown exceptions, and side effects.
+- **A stale comment is worse than none.** A reader, human or agent, may act on the comment instead of the code. Update or delete a comment whenever you change the code it describes.
 
 ## 4. Layout and data
 

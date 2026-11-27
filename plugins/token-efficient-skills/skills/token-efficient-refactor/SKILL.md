@@ -46,7 +46,7 @@ Behavior-preserving refactoring across files needs a top-tier model. Weaker mode
 ### 3. Plan and prioritize
 Rank the changes by **token savings × how often the code is touched ÷ risk**. A good default order:
 
-1. **Delete noise**: commented-out code, comments that restate the code, banners, and change-log comments. Keep every comment that explains *why*. Report stale TODOs to the user instead of deleting them, because they may be the only record of a known problem.
+1. **Delete noise**: commented-out code, comments that restate the code, banners, and change-log comments. Keep every comment that explains *why*. Doc comments that only repeat the signature are noise too, with two exceptions: public APIs of published packages, and projects where the build requires docs (for example C# `GenerateDocumentationFile` with CS1591 treated as an error). In the second case, leave the comments and report the setting to the user. Report stale TODOs and comments that contradict the code to the user instead of deleting them, because they may be the only record of a known problem or of the intended behavior.
 2. **Delete dead code, after proving it is dead.** Search the whole repo for the name, including strings, config, templates, and tests. Leave it and list it under "Skipped" when it is public API, or when the project uses reflection, dependency injection by convention, serialization, or name-based dispatch that could reach it.
 3. **Exclude noise**: move generated code, fixtures, and large data out of source folders, or add them to ignore files.
 4. **Quiet the tooling**: make build, test, and lint commands print failures and a one-line summary by default, with verbose output behind a flag.
@@ -84,7 +84,7 @@ Refactor summary
 - Size: <files / lines / ~tokens before -> after for touched areas>
 - Findability: <e.g. "largest file 900 -> 240 lines", "3 duplicate names made unique", "test output 400 -> 6 lines on success">
 - Verification: <build/test commands run and results>
-- Skipped / risky items: <what you did not do and why, including possibly dead code left in place and stale TODOs>
+- Skipped / risky items: <what you did not do and why, including possibly dead code left in place, stale TODOs, and comments that contradict the code>
 ```
 
 A lower token count is not the goal by itself. Splitting a file can add a few lines of imports and still be a win, because an agent then reads one small file instead of one large one.
