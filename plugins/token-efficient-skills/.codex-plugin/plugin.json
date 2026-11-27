@@ -1,0 +1,9 @@
+{
+  "name": "token-efficient-skills",
+  "description": "Language-agnostic skills for writing and refactoring code that minimizes AI agent token usage without sacrificing readability.",
+  "version": "1.0.0",
+  "author": { "name": "DennyKot" },
+  "license": "MIT",
+  "keywords": ["tokens", "readability", "refactoring", "clean-code", "ai-agents"],
+  "skills": "./skills/"
+}

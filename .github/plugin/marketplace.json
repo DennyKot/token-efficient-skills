@@ -1,0 +1,18 @@
+{
+  "name": "token-efficient-skills",
+  "owner": {
+    "name": "DennyKot"
+  },
+  "metadata": {
+    "description": "Skills for writing and refactoring code that is cheap for AI agents to read, search, and edit while staying readable for humans.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "token-efficient-skills",
+      "description": "Language-agnostic skills: write token-efficient readable code, and refactor existing code to reduce AI context cost.",
+      "version": "1.0.0",
+      "source": "./plugins/token-efficient-skills"
+    }
+  ]
+}
