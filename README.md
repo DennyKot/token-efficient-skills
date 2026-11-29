@@ -1,5 +1,7 @@
 # token-efficient-skills
 
+# ⚠️ THE EFFECT OF THESE SKILLS IS PRETTY SMALL. YOU COULD JUST ASK AI TO REMOVE UNNEEDED COMMENTS, CODE DUPLICATION, AND REFACTOR BIG FILES.
+
 Plugin marketplace for GitHub Copilot CLI, Claude Code, Cursor, Codex, and Antigravity, with language-agnostic skills for code that is cheap for AI agents to read, search, and edit, and still easy for humans to read.
 
 ## Plugins
